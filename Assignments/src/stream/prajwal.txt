@@ -1,0 +1,11 @@
+Benchmarking Workflow (No Changes Needed)
+
+Build CPU: make
+Build CUDA: make cuda (on CUDA machine with nvcc in PATH)
+Run sweep CPU+CUDA: WITH_CUDA=1 NX_LIST="..." ./bench_stream_sweep.sh results.csv
+Plot: python3 plot_stream.py results.csv out.png (on any machine with matplotlib)
+
+Bottom line
+
+Setup is good for Linux + CUDA, but expect to tune nx/NX_LIST to your GPU memory and possibly avoid grid-dimension limits on older GPUs.
+If you plan to use Windows, use WSL2 (so the Makefile + Bash script work unchanged).
